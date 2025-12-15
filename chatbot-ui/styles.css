@@ -1,0 +1,217 @@
+/* General Reset and Base Styles */
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f0f4f8; /* Light blue/grey background for calm */
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Chatbot Container */
+.chatbot-container {
+    width: 90%;
+    max-width: 600px;
+    height: 80vh; /* Takes up 80% of viewport height */
+    max-height: 800px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Header */
+.chat-header {
+    background-color: #4CAF50; /* A soothing green */
+    color: white;
+    padding: 15px 20px;
+    text-align: center;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.chat-header h1 {
+    margin: 0;
+    font-size: 1.4em;
+}
+
+/* Chat Window (Messages Area) */
+.chat-window {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: #f9f9f9;
+    /* Custom scrollbar for aesthetics */
+    scrollbar-width: thin;
+    scrollbar-color: #b0bec5 #f9f9f9;
+}
+
+.chat-window::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-window::-webkit-scrollbar-thumb {
+    background-color: #b0bec5;
+    border-radius: 10px;
+}
+
+/* Individual Messages */
+.message {
+    max-width: 80%;
+    padding: 10px 15px;
+    border-radius: 18px;
+    margin-bottom: 15px;
+    word-wrap: break-word;
+    line-height: 1.4;
+    position: relative;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.user-message {
+    background-color: #dcf8c6; /* Light green/user color */
+    align-self: flex-end;
+    margin-left: auto;
+}
+
+.bot-message {
+    background-color: #eceff1; /* Light grey/bot color */
+    align-self: flex-start;
+    margin-right: auto;
+}
+
+.disclaimer-message {
+    background-color: #fff3cd; /* Yellow for warning/note */
+    border: 1px solid #ffeeba;
+    font-size: 0.9em;
+    color: #856404;
+    max-width: 100%;
+    text-align: center;
+}
+
+/* Input Area */
+.chat-input-area {
+    display: flex;
+    padding: 15px 20px;
+    border-top: 1px solid #e0e0e0;
+    background-color: #ffffff;
+}
+
+#user-input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#user-input:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
+}
+
+#send-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin-left: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s, opacity 0.3s;
+}
+
+#send-button:hover:not(:disabled) {
+    background-color: #45a049;
+}
+
+#send-button:disabled {
+    background-color: #a5d6a7;
+    cursor: not-allowed;
+}
+
+/* Toggle Button for Document Mode */
+.toggle-button {
+    background-color: #2196F3; /* Blue for the toggle */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    margin-right: 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    flex-shrink: 0;
+}
+
+.toggle-button.doc-mode {
+    background-color: #FF9800; /* Orange when in Doc Mode */
+}
+
+.toggle-button:hover {
+    opacity: 0.9;
+}
+
+/* Status Message (e.g., Typing indicator, Errors) */
+.status-message {
+    text-align: center;
+    padding: 10px;
+    font-style: italic;
+    color: #757575;
+    background-color: #f0f4f8;
+    border-top: 1px solid #e0e0e0;
+    font-size: 0.9em;
+}
+
+.status-message.error {
+    color: #f44336;
+    font-weight: bold;
+}
+
+/* Loader (for "Bot is typing..." effect) */
+.loader {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    margin-right: auto;
+}
+
+.loader-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #546e7a;
+    border-radius: 50%;
+    margin: 0 2px;
+    animation: bounce 1s infinite alternate;
+}
+
+.loader-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loader-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes bounce {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-8px);
+    }
+}
+
