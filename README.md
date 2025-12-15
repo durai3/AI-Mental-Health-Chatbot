@@ -1,1 +1,19 @@
-# AI-Mental-Health-Chatbot
+✨ Project OverviewThis is an AI-driven Mental Health Support Chatbot designed to provide compassionate, context-aware responses and immediate crisis intervention screening. Built using a modern Python FastAPI backend and a clean JavaScript frontend, the application offers two distinct modes of interaction:Conversational Chat Mode: Maintains memory throughout the session using LangChain to provide personalized, flowing conversations.Document Query Mode: Uses LlamaIndex (RAG) to answer specific questions based on a private set of support documents (stored in the optional /documents folder).Core FeaturesCrisis Detection: Screens every user query against a list of critical keywords, immediately returning a safety message and helpline numbers if a crisis is detected (e.g., suicide, self-harm).Session Memory: Leverages LangChain's ConversationBufferMemory to maintain context for each user's session.Dual Query Modes: Users can switch between natural conversation (memory-driven) and knowledge base querying (document-driven).Logging: All chat interactions (query, response, session ID, and crisis status) are logged to a chat_logs.csv file.OpenRouter API Compatibility: The backend is configured to use the OpenRouter API for flexibility in choosing and testing various LLMs.🚀 Getting StartedFollow these steps to set up and run the project locally.PrerequisitesPython 3.8+A running OpenRouter API Key (which acts as a drop-in replacement for OpenAI API).A Git client.1. Cloning the RepositoryBashgit clone https://github.com/durai3/AI-Mental-Health-Chatbot.git
+cd AI-Mental-Health-Chatbot
+2. Setup EnvironmentIt is highly recommended to use a virtual environment.Bash# Create a virtual environment
+python3 -m venv venv 
+
+# Activate the virtual environment (macOS/Linux)
+source venv/bin/activate
+# or (Windows)
+# venv\Scripts\activate
+3. Install DependenciesInstall all necessary Python packages.Bashpip install -r requirements.txt
+4. Configure API KeyCreate a file named .env in the root directory and add your OpenRouter API key.# .env file content
+OPENROUTER_API_KEY="YOUR_API_KEY_HERE" 
+5. Start the Backend ServerStart the FastAPI application using Uvicorn. Keep this terminal window open.Bashuvicorn main:app --reload
+The API will be available at http://127.0.0.1:8000.💻 UsageTo launch the web interface and start chatting:1. Launch the FrontendFor proper functionality and to avoid CORS issues, the frontend should be served over HTTP rather than opening the file directly.In a new terminal window (with your virtual environment activated), install a simple HTTP server (if you don't have one) and start it:Bash# Install the simple server
+pip install http-server
+
+# Start the server on a different port (e.g., 8080)
+http-server -p 8080
+2. Access the ChatbotOpen your web browser and navigate to:http://127.0.0.1:80803. Switching ModesChat Mode (Default): The main button will show "Chat Mode". Your conversations will be remembered using the memory buffer.Document Query Mode: Click the button; it will change to "Doc Query Mode". Questions asked here are sent to the LlamaIndex RAG engine, referencing documents in the /documents folder.📁 Project Structure & Key FilesFile/FolderPurposemain.pyFastAPI entry point, handles routing, CORS, and crisis screening logic.chat_engine.pyImplements the Conversational Chat Mode using LangChain's ConversationBufferMemory.doc_engine.pyImplements the Document Query Mode using LlamaIndex (RAG).crisis.pyContains the CRISIS_KEYWORDS list and the SAFETY_MESSAGE for instant intervention.logger.pyHandles logging of all interactions to chat_logs.csv.index.htmlThe frontend user interface structure.chatbot.jsThe frontend logic for API calls, UI updates, and session management.requirements.txtLists all necessary Python dependencies (FastAPI, LangChain, LlamaIndex, etc.)./documents(Optional) Folder where you place your .txt, .pdf, etc., files for the LlamaIndex RAG engine to use.🤝 ContributionContributions are welcome! Please feel free to open an issue to discuss features or submit a pull request with improvements.📄 License(Add your chosen license here, e.g., MIT License)
